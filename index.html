@@ -1,36 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RK AI Studio</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-      text-align: center;
-      padding: 40px 15px;
-    }
-    .box {
-      max-width: 600px;
-      margin: 50px auto;
-      padding: 30px 20px;
-      background: #171f35;
-      border-radius: 18px;
-    }
-    h1 { color: #65c7ff; }
-    p { color: #cbd5e1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1b;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#111a30;
+ border-bottom:1px solid #263653;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:bold;color:#65c7ff}
+.tag{color:#aab8d0;font-size:12px}
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel{
+ background:#111a30;border:1px solid #263653;
+ border-radius:18px;padding:20px;margin-bottom:18px;
+}
+h2{font-size:20px;margin-top:0}
+label{display:block;margin:16px 0 8px;color:#d8e4f5}
+textarea,select,input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #344666;background:#091225;
+ color:white;font-size:15px;
+}
+textarea{min-height:150px;resize:vertical}
+input[type=file]{padding:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:linear-gradient(90deg,#1688ff,#7c4dff);
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:20px;cursor:pointer;
+}
+button:active{opacity:.8}
+.note{font-size:13px;color:#9eacc5;line-height:1.6}
+#status{
+ display:none;margin-top:15px;padding:14px;
+ border-radius:10px;background:#202d46;
+ color:#ffd782;line-height:1.5;
+}
+footer{text-align:center;color:#71809c;padding:25px;font-size:12px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="box">
-    <h1>🎬 RK AI Studio</h1>
-    <h2>Welcome to My AI Studio</h2>
-    <p>अपनी कहानी लिखो और AI से वीडियो बनाओ।</p>
-    <p>Coming Soon...</p>
+
+<header>
+ <div>
+  <div class="logo">🎬 RK AI Studio</div>
+  <div class="tag">Your Personal AI Video Creator</div>
+ </div>
+ <div class="tag">PRIVATE STUDIO</div>
+</header>
+
+<main>
+ <section class="panel">
+  <h2>✨ अपनी कहानी से वीडियो बनाओ</h2>
+  <p class="note">
+   अपनी कहानी लिखो। आगे AI सिस्टम कहानी को दृश्यों,
+   आवाज और वीडियो में बदलेगा।
+  </p>
+
+  <label>अपनी कहानी लिखें</label>
+  <textarea id="story" placeholder="यहाँ अपनी पूरी कहानी लिखें..."></textarea>
+
+  <label>अपनी फोटो अपलोड करें (वैकल्पिक)</label>
+  <input type="file" id="photo" accept="image/*">
+
+  <div class="grid">
+   <div>
+    <label>वीडियो की अवधि</label>
+    <select id="duration">
+     <option value="1">1 मिनट</option>
+     <option value="3">3 मिनट</option>
+     <option value="5" selected>5 मिनट</option>
+     <option value="10">10 मिनट</option>
+    </select>
+   </div>
+   <div>
+    <label>वीडियो का प्रकार</label>
+    <select id="style">
+     <option>सिनेमैटिक फिल्म</option>
+     <option>डिटेक्टिव कहानी</option>
+     <option>कॉमेडी</option>
+     <option>रोमांचक कहानी</option>
+     <option>डॉक्यूमेंट्री</option>
+    </select>
+   </div>
   </div>
+
+  <label>आवाज की भाषा</label>
+  <select id="language">
+   <option>हिंदी</option>
+   <option>English</option>
+   <option>भोजपुरी</option>
+  </select>
+
+  <button onclick="generate()">🚀 Generate Video</button>
+  <div id="status"></div>
+ </section>
+
+ <section class="panel">
+  <h2>📁 मेरा वीडियो</h2>
+  <p class="note">
+   तुम्हारे तैयार वीडियो यहाँ दिखाई देंगे।
+   वीडियो डाउनलोड की सुविधा AI Backend जुड़ने के बाद सक्रिय होगी।
+  </p>
+  <div class="note">अभी कोई वीडियो तैयार नहीं हुआ है।</div>
+ </section>
+
+ <section class="panel">
+  <h2>⚙️ Studio की जानकारी</h2>
+  <p class="note">
+   RK AI Studio में कहानी से स्क्रिप्ट, AI तस्वीरें,
+   वीडियो क्लिप, हिंदी आवाज और MP4 बनाने का सिस्टम
+   जोड़ा जाएगा।
+  </p>
+  <p class="note">
+   स्थिति: Dashboard तैयार करने का पहला चरण।
+   AI वीडियो Backend अभी कनेक्ट नहीं है।
+  </p>
+ </section>
+</main>
+
+<footer>© 2026 RK AI Studio | Made for Personal Use</footer>
+
+<script>
+function generate(){
+ const story=document.getElementById("story").value.trim();
+ const status=document.getElementById("status");
+
+ status.style.display="block";
+
+ if(!story){
+  status.textContent="पहले अपनी कहानी लिखो।";
+  return;
+ }
+
+ status.textContent=
+ "तुम्हारी कहानी दर्ज हो गई है। चुनी गई अवधि: "+
+ document.getElementById("duration").value+
+ " मिनट। वीडियो प्रकार: "+
+ document.getElementById("style").value+
+ "। अभी AI Backend कनेक्ट नहीं है। इसे जोड़ने के बाद असली वीडियो बनेगा।";
+}
+</script>
+
 </body>
-</html>
+      </html>
+      
